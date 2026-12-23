@@ -48,5 +48,13 @@
   "THEME": "Theme",
   "DESCRIPTION_HINT": "Add details or acceptance criteria (optional)",
   "PERSON_HINT": "Enter a name (optional)",
-  "NO_DESCRIPTION": "No description added."
+  "NO_DESCRIPTION": "No description added.",
+  "EXPLORE_DEMO": "Explore demo",
+  "DEMO_NAME": "Store launch",
+  "SAMPLE_0": "Check mobile checkout",
+  "SAMPLE_1": "Review product photos",
+  "SAMPLE_2": "Connect the payment sandbox",
+  "SAMPLE_3": "Publish size guide",
+  "SAMPLE_4": "Prepare product catalog",
+  "SAMPLE_5": "Design the homepage"
 }

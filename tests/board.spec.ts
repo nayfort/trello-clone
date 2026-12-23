@@ -326,3 +326,11 @@ test('fresh workspace has no demo content and tasks only require a name', async 
     page.getByRole('link', { name: 'Test project', exact: true }),
   ).toBeVisible();
 });
+
+test('demo is opt-in and persists like a regular board', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Explore demo' }).click();
+  await expect(page.getByText('Check mobile checkout').first()).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Design the homepage').first()).toBeVisible();
+});

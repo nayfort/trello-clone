@@ -1,6 +1,16 @@
 <script setup lang="ts">
 import { Plus, FolderOpen } from 'lucide-vue-next';
 const store = useProjectsStore();
+const { t } = useI18n();
+const localePath = useLocalePath();
+function openDemo() {
+  if (store.projects.length) return;
+  const id = store.createDemo(
+    t('DEMO_NAME'),
+    Array.from({ length: 6 }, (_, i) => t('SAMPLE_' + i)),
+  );
+  return navigateTo(localePath('/dashboard/' + id));
+}
 const newProjectName = ref('');
 function addProject() {
   if (!newProjectName.value.trim()) return;
@@ -52,6 +62,9 @@ function addProject() {
       <p class="mt-2 text-sm text-muted-foreground">
         {{ $t('CREATE_FIRST_PROJECT') }}
       </p>
+      <Button class="mt-4" type="button" @click="openDemo">{{
+        $t('EXPLORE_DEMO')
+      }}</Button>
     </div>
   </main>
 </template>

@@ -4,12 +4,13 @@ import { projectStorage, storageIssue } from '~/lib/projectStorage';
 import { normalizeTask } from '~/lib/board';
 import {
   sectionStatuses,
+  Priority,
   type Project,
   type Task,
   type SectionStatus,
 } from '~/types/board';
 
-export { Priority } from '~/types/board';
+export { Priority };
 export type { Project, Section, Task } from '~/types/board';
 
 const createProject = (name: string): Project => ({
@@ -32,6 +33,24 @@ export const useProjectsStore = defineStore('projects-store', {
       return this.getProject(projectId)?.dashboard.find(
         (section) => section.status === status,
       );
+    },
+    createDemo(name: string, labels: string[]) {
+      const project = createProject(name);
+      project.dashboard.forEach(({ status, tasks }, i) => {
+        labels.slice(i * 2, i * 2 + 2).forEach((label, index) =>
+          tasks.push({
+            name: label,
+            status,
+            id: nanoid(),
+            description: '',
+            performer: index ? 'Alex' : 'Sam',
+            responsiblePerson: 'Sam',
+            priority: index ? Priority.Medium : Priority.High,
+          }),
+        );
+      });
+      this.projects.push(project);
+      return project.id;
     },
     addProject(name: string) {
       if (name.trim()) this.projects.push(createProject(name.trim()));

@@ -1,5 +1,7 @@
 # Trello Clone
 
+[Live board](https://nayfort-kanban.vercel.app/) · Choose **Explore demo** in an empty workspace to try six sample tasks.
+
 A Kanban task manager built with Nuxt 3, Vue 3, and TypeScript. Organize projects into boards, move tasks through their workflow, and manage task details in a responsive interface.
 
 ## Features
